@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only">
+  <info>
+    <title>Custom Numbered Style</title>
+    <id>custom-numbered-style</id>
+    <link href="http://www.zotero.org/styles/custom-numbered-style" rel="self"/>
+    <category citation-format="numeric"/>
+    <updated>2024-01-01T00:00:00+00:00</updated>
+  </info>
+
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all"
+            sort-separator=", "
+            delimiter="; "
+            delimiter-precedes-last="always"
+            initialize-with=". "/>
+    </names>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="title">
+    <choose>
+      <if type="article-journal">
+        <text variable="title"/>
+      </if>
+      <else>
+        <text variable="title" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="journal">
+    <group delimiter=" ">
+      <text variable="container-title" form="short"/>
+      <text variable="volume" font-weight="bold"/>
+      <group delimiter=" &#8211; ">
+        <text variable="page-first"/>
+        <text variable="page"/>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="edition">
+    <choose>
+      <if variable="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="publisher">
+    <group prefix="(" suffix=")" delimiter=": ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+
+  <macro name="doi">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="DOI: "/>
+      </if>
+    </choose>
+  </macro>
+
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <choose>
+        <if type="article-journal">
+          <group delimiter=" ">
+            <text macro="author" suffix="."/>
+            <text macro="year" suffix="."/>
+            <text macro="title" suffix="."/>
+            <text macro="journal" suffix="."/>
+            <text macro="doi"/>
+          </group>
+        </if>
+        <else-if type="book">
+          <group delimiter=" ">
+            <text macro="author" suffix="."/>
+            <text macro="year"/>
+            <text macro="title"/>
+            <text macro="edition"/>
+            <text macro="publisher"/>
+          </group>
+        </else-if>
+        <else-if type="chapter">
+          <group delimiter=" ">
+            <text macro="author" suffix="."/>
+            <text macro="year" suffix="."/>
+            <text variable="title" suffix="."/>
+            <text term="in" text-case="capitalize-first" suffix=": "/>
+            <text variable="container-title" font-style="italic" suffix="."/>
+            <text macro="edition"/>
+            <text macro="publisher"/>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=" ">
+            <text macro="author" suffix="."/>
+            <text macro="year" suffix="."/>
+            <text macro="title" suffix="."/>
+            <text macro="publisher"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+
+</style>
